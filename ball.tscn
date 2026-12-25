@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://5dj6wnw4uavr"]
+
+[ext_resource type="Script" uid="uid://dyvwjerajq1fe" path="res://ball.gd" id="1_ktgx5"]
+[ext_resource type="Texture2D" uid="uid://bf8fj000nq8so" path="res://Untitled19_20260731205209.png" id="2_n5601"]
+[ext_resource type="PackedScene" uid="uid://e5hdv2vtfmhd" path="res://healthbar.tscn" id="3_n5601"]
+[ext_resource type="Script" uid="uid://bcueshiasxouq" path="res://Weapons/WeaponCont.gd" id="4_n5601"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f3sb7"]
+friction = 0.0
+rough = true
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fj7yv"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ktgx5"]
+radius = 42.0
+
+[node name="Ball" type="RigidBody2D" unique_id=870265101]
+physics_interpolation_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_f3sb7")
+gravity_scale = 1.2
+lock_rotation = true
+continuous_cd = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_ktgx5")
+debugkey = "ui_accept"
+metadata/_edit_group_ = true
+
+[node name="BallCollision" type="CollisionShape2D" parent="." unique_id=623495170]
+shape = SubResource("CircleShape2D_fj7yv")
+
+[node name="BallSprite" type="Sprite2D" parent="." unique_id=1205298997]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_n5601")
+
+[node name="Node" type="Node" parent="." unique_id=1669533113]
+
+[node name="Healthbar" parent="Node" unique_id=361776691 instance=ExtResource("3_n5601")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -226.0
+offset_top = -449.0
+offset_right = -26.0
+offset_bottom = -429.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=977547256]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1471130359]
+position = Vector2(0.5, -0.5)
+shape = SubResource("CircleShape2D_ktgx5")
+
+[node name="WeaponController" type="Node2D" parent="." unique_id=1130146339]
+script = ExtResource("4_n5601")
+metadata/_custom_type_script = "uid://bcueshiasxouq"

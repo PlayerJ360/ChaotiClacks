@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dc46r014fxnmj"]
+
+[ext_resource type="Script" uid="uid://bgprbjolk0vxq" path="res://Characters/appl.gd" id="1_pvu55"]
+[ext_resource type="Texture2D" uid="uid://ck6vff7rouulr" path="res://Untitled19_20260731212610.png" id="2_a5vp5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k5ctk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pvu55"]
+radius = 67.0
+
+[node name="Appl" type="CharacterBody2D" unique_id=1785401156]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_pvu55")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1696472832]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_a5vp5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1593498505]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_k5ctk")
+
+[node name="Timer" type="Timer" parent="." unique_id=78369726]
+wait_time = 1.5
+
+[node name="Area2D" type="Area2D" parent="." unique_id=57787618]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1613741944]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_pvu55")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

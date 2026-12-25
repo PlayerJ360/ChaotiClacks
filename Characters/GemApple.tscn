@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://canm83dfo5wms"]
+
+[ext_resource type="PackedScene" uid="uid://5dj6wnw4uavr" path="res://ball.tscn" id="1_avhry"]
+[ext_resource type="Script" uid="uid://dndgfwc7m8igc" path="res://Characters/GemAppleWeapon.gd" id="2_2nyf7"]
+[ext_resource type="Texture2D" uid="uid://cwyxqlb317a5b" path="res://Untitled19_20260731210749.png" id="3_lg5jc"]
+[ext_resource type="PackedScene" uid="uid://dc46r014fxnmj" path="res://Characters/GemAppleProj.tscn" id="3_ungmt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ungmt"]
+radius = 13.0
+height = 76.0
+
+[node name="Ball" unique_id=870265101 instance=ExtResource("1_avhry")]
+collision_layer = 2
+collision_mask = 3
+
+[node name="WeaponController" parent="." index="4" unique_id=1130146339 node_paths=PackedStringArray("weapon")]
+weapon = NodePath("ProjectileWeapon")
+
+[node name="ProjectileWeapon" type="Area2D" parent="WeaponController" index="0" unique_id=1585687422]
+position = Vector2(-74, -1)
+collision_layer = 8
+collision_mask = 10
+script = ExtResource("2_2nyf7")
+projectile_Scene = ExtResource("3_ungmt")
+projectile_cooldown = 3.0
+metadata/_custom_type_script = "uid://c4h11mlum8rht"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponController/ProjectileWeapon" index="0" unique_id=1539672560]
+shape = SubResource("CapsuleShape2D_ungmt")
+
+[node name="Sprite2D" type="Sprite2D" parent="WeaponController/ProjectileWeapon" index="1" unique_id=1013476753]
+scale = Vector2(0.5, 0.75)
+texture = ExtResource("3_lg5jc")

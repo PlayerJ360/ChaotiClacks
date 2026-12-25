@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dqh60qqqr8mca"]
+
+[ext_resource type="PackedScene" uid="uid://canm83dfo5wms" path="res://Characters/GemApple.tscn" id="1_f3sb7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fj7yv"]
+
+[node name="World" type="Node2D" unique_id=1045333194]
+
+[node name="Arena" type="StaticBody2D" parent="." unique_id=1099547863]
+collision_mask = 7
+
+[node name="ArenaCollision" type="CollisionPolygon2D" parent="Arena" unique_id=1320997584]
+material = SubResource("ShaderMaterial_fj7yv")
+build_mode = 1
+polygon = PackedVector2Array(-300, -300, 300, -300, 300, 300, -300, 300)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1096078391]
+
+[node name="Ball1" parent="." unique_id=870265101 groups=["Ball"] instance=ExtResource("1_f3sb7")]
+position = Vector2(149, -2)
+debugkey = "ui_right"
+
+[node name="Ball2" parent="." unique_id=1288729754 groups=["Ball"] instance=ExtResource("1_f3sb7")]
+position = Vector2(-166, 0)
+debugkey = "ui_left"
+playernumber = 2
+
+[node name="Healthbar" parent="Ball2/Node" parent_id_path=PackedInt32Array(1288729754, 1669533113) index="0" unique_id=361776691]
+offset_left = -1110.0
+offset_right = -910.0
+
+[node name="ProjectileWeapon" parent="Ball2/WeaponController" parent_id_path=PackedInt32Array(1288729754, 1130146339) index="0" unique_id=1585687422]
+position = Vector2(78, 0)
+
+[editable path="Ball2"]

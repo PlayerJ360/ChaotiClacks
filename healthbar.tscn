@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://e5hdv2vtfmhd"]
+
+[ext_resource type="Script" uid="uid://di3euvax1pdm1" path="res://healthbar.gd" id="1_iywrq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vii3e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bq16f"]
+bg_color = Color(0.6, 1, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3uge5"]
+bg_color = Color(0.058809552, 0.058809552, 0.058809552, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 0.27450982)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjlew"]
+bg_color = Color(18.892002, 18.892002, 18.892002, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iywrq"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Healthbar" type="ProgressBar" unique_id=361776691]
+top_level = true
+z_index = 1
+offset_left = 1141.0
+offset_top = 166.0
+offset_right = 1341.0
+offset_bottom = 186.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_vii3e")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bq16f")
+value = 60.0
+rounded = true
+allow_greater = true
+show_percentage = false
+script = ExtResource("1_iywrq")
+
+[node name="Damagebar" type="ProgressBar" parent="." unique_id=1090231651]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_3uge5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jjlew")
+value = 80.0
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="." unique_id=1686664948]
+wait_time = 0.4
+one_shot = true
+
+[node name="Display" type="Label" parent="." unique_id=40423167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "100
+"
+label_settings = SubResource("LabelSettings_iywrq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
