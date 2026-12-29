@@ -7,7 +7,7 @@ func handle_hit(areas):
 	var dmg = 1
 	if 'scaling' in meball:
 		#print('lala')
-		dmg = 1+meball.scaling
+		dmg = meball.scaling
 	for a in areas:
 		var b = a.get_parent()
 		if b is Ball and not b.invinc:

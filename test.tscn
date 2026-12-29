@@ -27,6 +27,9 @@ offset_top = -445.0
 offset_right = -926.0
 offset_bottom = -425.0
 
+[node name="Hurtbox" parent="Ball1" index="3" unique_id=977547256]
+position = Vector2(0, -1)
+
 [node name="Ball2" parent="." unique_id=1772685133 instance=ExtResource("2_8uh7m")]
 position = Vector2(-189, 3)
 playernumber = 2
