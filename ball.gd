@@ -1,10 +1,11 @@
-extends RigidBody2D
+class_name Ball extends RigidBody2D
 
 @onready var healthbar = $Node/Healthbar
 var health = 0
 @export var debugkey :=""
 @export var playernumber:=1
 var scaling=1
+var invinc = false
 
 func _ready():
 	health = 100
@@ -32,7 +33,10 @@ func notstart():
 		freeze = true 
 		
 func hit(dmg):
+	if invinc: return
+	invinc = true
 	health -= dmg
+	print('ball '+str(playernumber)+' took '+str(dmg)+' damage')
 	healthbar.health=health
 	healthbar.value = health
 	die()

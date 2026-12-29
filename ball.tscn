@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dyvwjerajq1fe" path="res://ball.gd" id="1_ktgx5"]
 [ext_resource type="Texture2D" uid="uid://bf8fj000nq8so" path="res://Untitled19_20260731205209.png" id="2_n5601"]
 [ext_resource type="PackedScene" uid="uid://e5hdv2vtfmhd" path="res://healthbar.tscn" id="3_n5601"]
+[ext_resource type="Script" uid="uid://cp45qebmhm5mo" path="res://hurtbox.gd" id="4_gchj4"]
 [ext_resource type="Script" uid="uid://bcueshiasxouq" path="res://Weapons/WeaponCont.gd" id="4_n5601"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f3sb7"]
@@ -51,6 +52,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=977547256]
+script = ExtResource("4_gchj4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1471130359]
 position = Vector2(0.5, -0.5)
@@ -59,3 +61,5 @@ shape = SubResource("CircleShape2D_ktgx5")
 [node name="WeaponController" type="Node2D" parent="." unique_id=1130146339]
 script = ExtResource("4_n5601")
 metadata/_custom_type_script = "uid://bcueshiasxouq"
+
+[connection signal="area_exited" from="Hurtbox" to="Hurtbox" method="_on_area_exited"]

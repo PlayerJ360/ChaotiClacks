@@ -13,10 +13,11 @@ func _process(delta: float) -> void:
 		if area is Weapon and not inactive:
 			handle_parry()
 		if area.is_in_group('Ball') and not inactive:
-			handle_hit()
+			#print('succ')
+			handle_hit(overlap)
 
 func handle_parry():
 	pass
 
-func handle_hit():
+func handle_hit(areas):
 	pass
