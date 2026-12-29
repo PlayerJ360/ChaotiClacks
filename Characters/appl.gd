@@ -35,7 +35,7 @@ func splosion():
 				body.hit(damage)
 				var balls = get_tree().get_nodes_in_group("Ball")
 				for Ball in balls:
-					if not 'playernumber' in Ball: return
-					if Ball.playernumber==player:
-						Ball.hitsuccess(1)
+					if 'playernumber' in Ball:
+						if Ball.playernumber==player:
+							Ball.hitsuccess(1)
 	queue_free()
