@@ -1,3 +1,45 @@
 [gd_scene format=3 uid="uid://cvxx2qji1ht2d"]
 
-[node name="Node2D" type="Node2D" unique_id=615872966]
+[ext_resource type="Script" uid="uid://uaap35jyibpb" path="res://charselect.gd" id="1_k2jw5"]
+[ext_resource type="Texture2D" uid="uid://ddhk2gabpod15" path="res://icon.svg" id="2_knww7"]
+
+[node name="CharSelect" type="Control" unique_id=431845991]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k2jw5")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="ItemList" type="ItemList" parent="." unique_id=1280194821]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 469.0
+grow_horizontal = 2
+max_text_lines = 3
+item_count = 7
+max_columns = 20
+same_column_width = true
+icon_mode = 0
+icon_scale = 0.5
+item_0/text = "Gem Apple"
+item_0/icon = ExtResource("2_knww7")
+item_1/text = "Arm Cannon"
+item_1/icon = ExtResource("2_knww7")
+item_2/text = "Keyblade"
+item_2/icon = ExtResource("2_knww7")
+item_3/text = "Feedbacker"
+item_3/icon = ExtResource("2_knww7")
+item_4/text = "Sword"
+item_4/icon = ExtResource("2_knww7")
+item_5/text = "Bow"
+item_5/icon = ExtResource("2_knww7")
+item_6/text = "Slammy"
+item_6/icon = ExtResource("2_knww7")
+
+[connection signal="item_activated" from="ItemList" to="." method="_on_item_list_item_activated"]
+[connection signal="item_clicked" from="ItemList" to="." method="_on_item_list_item_clicked"]
