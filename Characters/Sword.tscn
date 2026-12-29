@@ -8,14 +8,14 @@
 radius = 13.0
 height = 76.0
 
-[node name="Ball" unique_id=870265101 instance=ExtResource("1_jpc5t")]
+[node name="Ball" unique_id=870265101 groups=["Ball"] instance=ExtResource("1_jpc5t")]
 collision_layer = 2
 collision_mask = 3
+debugkey = "ui_left"
 
-[node name="WeaponController" parent="." index="4" unique_id=1130146339 node_paths=PackedStringArray("weapon")]
-weapon = NodePath("")
+[node name="Hurtbox" parent="." index="3" unique_id=977547256 groups=["Ball"]]
 
-[node name="Area2D" type="Area2D" parent="WeaponController" index="0" unique_id=1180855135]
+[node name="Area2D" type="Area2D" parent="WeaponController" parent_id_path=PackedInt32Array(1130146339) index="0" unique_id=1180855135]
 position = Vector2(-125, 0)
 script = ExtResource("2_x0726")
 

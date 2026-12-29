@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://daijybtxroiyi"]
 
 [ext_resource type="PackedScene" uid="uid://canm83dfo5wms" path="res://Characters/GemApple.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://0w0wtn3mqoss" path="res://Characters/Sword.tscn" id="2_8uh7m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fj7yv"]
 
@@ -16,20 +17,18 @@ polygon = PackedVector2Array(-300, -300, 300, -300, 300, 300, -300, 300)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1096078391]
 
-[node name="Ball1" parent="." unique_id=870265101 groups=["Ball"] instance=ExtResource("1_37kl0")]
+[node name="Ball1" parent="." unique_id=870265101 instance=ExtResource("1_37kl0")]
 position = Vector2(149, -2)
 debugkey = "ui_right"
 
-[node name="Ball2" parent="." unique_id=1288729754 groups=["Ball"] instance=ExtResource("1_37kl0")]
-position = Vector2(-166, 0)
-debugkey = "ui_left"
+[node name="Healthbar" parent="Ball1/Node" parent_id_path=PackedInt32Array(870265101, 1669533113) index="0" unique_id=361776691]
+offset_left = -1126.0
+offset_top = -445.0
+offset_right = -926.0
+offset_bottom = -425.0
+
+[node name="Ball2" parent="." unique_id=1772685133 instance=ExtResource("2_8uh7m")]
+position = Vector2(-189, 3)
 playernumber = 2
 
-[node name="Healthbar" parent="Ball2/Node" parent_id_path=PackedInt32Array(1288729754, 1669533113) index="0" unique_id=361776691]
-offset_left = -1110.0
-offset_right = -910.0
-
-[node name="ProjectileWeapon" parent="Ball2/WeaponController" parent_id_path=PackedInt32Array(1288729754, 1130146339) index="0" unique_id=1585687422]
-position = Vector2(78, 0)
-
-[editable path="Ball2"]
+[editable path="Ball1"]

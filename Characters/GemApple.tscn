@@ -9,9 +9,11 @@
 radius = 13.0
 height = 76.0
 
-[node name="Ball" unique_id=870265101 instance=ExtResource("1_avhry")]
+[node name="Ball" unique_id=870265101 groups=["Ball"] instance=ExtResource("1_avhry")]
 collision_layer = 2
 collision_mask = 3
+
+[node name="Hurtbox" parent="." index="3" unique_id=977547256 groups=["Ball"]]
 
 [node name="WeaponController" parent="." index="4" unique_id=1130146339 node_paths=PackedStringArray("weapon")]
 weapon = NodePath("ProjectileWeapon")
