@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cwyxqlb317a5b" path="res://Untitled19_20260731210749.png" id="4_c84ye"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ungmt"]
-radius = 13.0
+radius = 9.570311
 height = 76.0
 
 [node name="Ball" unique_id=870265101 groups=["Ball"] instance=ExtResource("1_jpc5t")]
@@ -20,9 +20,11 @@ position = Vector2(-125, 0)
 script = ExtResource("2_x0726")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponController/Area2D" index="0" unique_id=1539672560]
+position = Vector2(30, 0)
 scale = Vector2(5.120001, 0.2800004)
 shape = SubResource("CapsuleShape2D_ungmt")
 
 [node name="Sprite2D" type="Sprite2D" parent="WeaponController/Area2D" index="1" unique_id=1013476753]
-scale = Vector2(2.5600004, 0.21000029)
+position = Vector2(35.159996, 0)
+scale = Vector2(1.8503128, 0.21000029)
 texture = ExtResource("4_c84ye")

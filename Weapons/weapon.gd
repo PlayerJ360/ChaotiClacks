@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 			handle_hit(overlap)
 
 func handle_parry():
-	pass
+	get_parent().spinspeed*=-1
 
 func handle_hit(areas):
 	pass
