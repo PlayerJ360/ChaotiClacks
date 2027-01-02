@@ -1,14 +1,14 @@
 class_name MeleeWeapon extends Weapon
 
-@export var damage := 1
-@export var scaling_add := 1
 
+# Called when the node enters the scene tree for the first time.
 func handle_hit(areas):
 	var meball: Ball = get_parent().get_parent()
-	if scaling_add > 0:
-		damage = meball.scaling
+	var dmg = 1
+	if 'scaling' in meball:
+		dmg = meball.scaling
 	for a in areas:
 		var b = a.get_parent()
-		if b is Ball and not b.invinc and b != meball:
-			meball.hitsuccess(scaling_add)
-			b.hit(damage)
+		if b is Ball and not b.invinc:
+			b.hit(dmg)
+			meball.hitsuccess(1)

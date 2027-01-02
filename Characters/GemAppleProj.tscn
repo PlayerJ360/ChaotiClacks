@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_k5ctk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pvu55"]
-radius = 64.0
+radius = 67.0
 
 [node name="Appl" type="CharacterBody2D" unique_id=1785401156]
 collision_layer = 4
