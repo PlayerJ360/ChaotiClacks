@@ -5,7 +5,7 @@ var health = 0
 @export var debugkey :=""
 @export var playernumber:=1
 @export var initial_force := 250
-var scaling=1
+var scaling = 1
 var invinc = false
 
 var started = false
@@ -34,10 +34,11 @@ func _physics_process(_delta):
 	if abs(position.y) >= 300.:
 		position.y = sign(position.y) * 299.
 
-func hit(dmg):
-	health -= dmg
-	print(str('ball ',playernumber,' took ',dmg,' damage'))
-	healthbar.health=health
+func hit(damage:int):
+	invinc = true
+	health -= damage
+	print(str('ball ',playernumber,' took ',damage,' damage'))
+	healthbar.health = health
 	healthbar.value = health
 	die()
 
@@ -45,5 +46,5 @@ func die():
 	if health <= 0:
 		queue_free()
 
-func hitsuccess(plus):
-	scaling+=plus
+func hitsuccess(plus:float):
+	scaling += plus

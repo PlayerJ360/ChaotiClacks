@@ -17,10 +17,6 @@ polygon = PackedVector2Array(-300, -300, 300, -300, 300, 300, -300, 300)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1096078391]
 
-[node name="Ball" parent="." unique_id=870265101 instance=ExtResource("1_e26nf")]
-position = Vector2(166, 0)
-collision_layer = 1
-
 [node name="Ball3" parent="." unique_id=729068912 instance=ExtResource("1_e44o1")]
 position = Vector2(-166, 0)
 debugkey = "ui_left"
@@ -29,5 +25,8 @@ playernumber = 2
 [node name="Healthbar" parent="Ball3/Node" parent_id_path=PackedInt32Array(729068912, 1669533113) index="0" unique_id=361776691]
 offset_left = -1110.0
 offset_right = -910.0
+
+[node name="Ball" parent="." unique_id=870265101 instance=ExtResource("1_e26nf")]
+position = Vector2(166, 0)
 
 [editable path="Ball3"]

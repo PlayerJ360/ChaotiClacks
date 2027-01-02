@@ -1,31 +1,56 @@
 [gd_scene format=3 uid="uid://bwoqu7yftfshi"]
 
 [ext_resource type="PackedScene" uid="uid://5dj6wnw4uavr" path="res://ball.tscn" id="1_vanpy"]
+[ext_resource type="Script" uid="uid://buq5ww67wda6c" path="res://Characters/meleeweapon.gd" id="2_3dx0m"]
 [ext_resource type="Script" uid="uid://o7vtnf0dmndy" path="res://Characters/Gerome/gerome.gd" id="2_cvtpi"]
 [ext_resource type="Texture2D" uid="uid://bv6d018xwt8hf" path="res://Characters/Gerome/myfriendgerome.png" id="2_kw8go"]
-[ext_resource type="Script" uid="uid://dkmrr7uvigtrt" path="res://Characters/swordweapon.gd" id="3_cvtpi"]
+[ext_resource type="AudioStream" uid="uid://d0mmaavmu0cy2" path="res://Characters/Gerome/hitstop.mp3" id="3_15nqu"]
+[ext_resource type="AudioStream" uid="uid://3fwyvyp45y7t" path="res://Characters/Gerome/hitstopend.mp3" id="4_pj2yi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e26nf"]
-radius = 50.0
+radius = 45.0
 
 [node name="Ball" unique_id=870265101 groups=["Ball"] instance=ExtResource("1_vanpy")]
 collision_layer = 2
 collision_mask = 3
 gravity_scale = 0.0
 script = ExtResource("2_cvtpi")
-gerome_speed = 1200.0
+gerome_speed = 5000.0
 initial_force = 2000
 
 [node name="BallSprite" parent="." index="1" unique_id=1205298997]
 modulate = Color(1, 1, 1, 0)
 
+[node name="hitstop" type="ColorRect" parent="Node" parent_id_path=PackedInt32Array(1669533113) index="1" unique_id=1983467635]
+visible = false
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+color = Color(1, 1, 1, 0.19607843)
+
+[node name="sound" type="AudioStreamPlayer" parent="Node/hitstop" index="0" unique_id=2137673310]
+process_mode = 3
+stream = ExtResource("3_15nqu")
+volume_db = -15.509
+
+[node name="end_sound" type="AudioStreamPlayer" parent="Node/hitstop" index="1" unique_id=721207871]
+process_mode = 3
+stream = ExtResource("4_pj2yi")
+volume_db = -15.509
+
 [node name="Hurtbox" parent="." index="3" unique_id=977547256 groups=["Ball"]]
 
+[node name="CollisionShape2D" parent="Hurtbox" index="0" unique_id=1471130359]
+position = Vector2(0, 0)
+
 [node name="WeaponController" parent="." index="4" unique_id=1130146339]
-spinspeed = -10.0
+spinspeed = -100.0
 
 [node name="Area2D" type="Area2D" parent="WeaponController" index="0" unique_id=468597367]
-script = ExtResource("3_cvtpi")
+script = ExtResource("2_3dx0m")
+damage = 4
+scaling_add = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponController/Area2D" index="0" unique_id=107758254]
 shape = SubResource("CircleShape2D_e26nf")

@@ -2,13 +2,12 @@ class_name Weapon extends Area2D
 var inactive = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var overlap = get_overlapping_areas()
 	for area in overlap:
 		if area is Weapon and not inactive:
 			handle_parry()
 		if area.is_in_group('Ball') and not inactive:
-			#print('succ')
 			handle_hit(overlap)
 
 func handle_parry():
