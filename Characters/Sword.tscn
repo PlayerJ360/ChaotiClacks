@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://0w0wtn3mqoss"]
 
 [ext_resource type="PackedScene" uid="uid://5dj6wnw4uavr" path="res://ball.tscn" id="1_jpc5t"]
+[ext_resource type="Texture2D" uid="uid://b4jeru0b0dggr" path="res://sword.png" id="2_jpc5t"]
 [ext_resource type="Script" uid="uid://dkmrr7uvigtrt" path="res://Characters/swordweapon.gd" id="2_x0726"]
-[ext_resource type="Texture2D" uid="uid://cwyxqlb317a5b" path="res://Untitled19_20260731210749.png" id="4_c84ye"]
+[ext_resource type="Texture2D" uid="uid://14kwhpieonuf" path="res://swordssword.png" id="4_iid1y"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ungmt"]
 radius = 9.570311
@@ -12,6 +13,9 @@ height = 76.0
 collision_layer = 2
 collision_mask = 3
 debugkey = "ui_left"
+
+[node name="BallSprite" parent="." index="1" unique_id=1205298997]
+texture = ExtResource("2_jpc5t")
 
 [node name="Hurtbox" parent="." index="3" unique_id=977547256 groups=["Ball"]]
 
@@ -25,6 +29,7 @@ scale = Vector2(5.120001, 0.2800004)
 shape = SubResource("CapsuleShape2D_ungmt")
 
 [node name="Sprite2D" type="Sprite2D" parent="WeaponController/Area2D" index="1" unique_id=1013476753]
-position = Vector2(35.159996, 0)
-scale = Vector2(1.8503128, 0.21000029)
-texture = ExtResource("4_c84ye")
+position = Vector2(10.159988, 0)
+rotation = -1.5707964
+scale = Vector2(1, 0.75)
+texture = ExtResource("4_iid1y")

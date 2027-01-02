@@ -6,7 +6,6 @@ func handle_hit(areas):
 	var meball: Ball = get_parent().get_parent()
 	var dmg = 1
 	if 'scaling' in meball:
-		#print('lala')
 		dmg = meball.scaling
 	for a in areas:
 		var b = a.get_parent()
