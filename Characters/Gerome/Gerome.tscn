@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bwoqu7yftfshi"]
+
+[ext_resource type="PackedScene" uid="uid://5dj6wnw4uavr" path="res://ball.tscn" id="1_vanpy"]
+[ext_resource type="Script" uid="uid://o7vtnf0dmndy" path="res://Characters/Gerome/gerome.gd" id="2_cvtpi"]
+[ext_resource type="Texture2D" uid="uid://bv6d018xwt8hf" path="res://Characters/Gerome/myfriendgerome.png" id="2_kw8go"]
+[ext_resource type="Script" uid="uid://dkmrr7uvigtrt" path="res://Characters/swordweapon.gd" id="3_cvtpi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e26nf"]
+radius = 50.0
+
+[node name="Ball" unique_id=870265101 groups=["Ball"] instance=ExtResource("1_vanpy")]
+collision_layer = 2
+collision_mask = 3
+gravity_scale = 0.0
+script = ExtResource("2_cvtpi")
+gerome_speed = 1200.0
+initial_force = 2000
+
+[node name="BallSprite" parent="." index="1" unique_id=1205298997]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Hurtbox" parent="." index="3" unique_id=977547256 groups=["Ball"]]
+
+[node name="WeaponController" parent="." index="4" unique_id=1130146339]
+spinspeed = -10.0
+
+[node name="Area2D" type="Area2D" parent="WeaponController" index="0" unique_id=468597367]
+script = ExtResource("3_cvtpi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponController/Area2D" index="0" unique_id=107758254]
+shape = SubResource("CircleShape2D_e26nf")
+
+[node name="Sprite2D" type="Sprite2D" parent="WeaponController/Area2D" index="1" unique_id=90162547]
+scale = Vector2(0.215, 0.215)
+texture = ExtResource("2_kw8go")

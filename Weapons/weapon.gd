@@ -1,13 +1,8 @@
 class_name Weapon extends Area2D
 var inactive = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var overlap = get_overlapping_areas()
 	for area in overlap:
 		if area is Weapon and not inactive:
@@ -19,5 +14,5 @@ func _process(delta: float) -> void:
 func handle_parry():
 	get_parent().spinspeed=get_parent().spinspeed*-1
 
-func handle_hit(areas):
+func handle_hit(_areas):
 	pass

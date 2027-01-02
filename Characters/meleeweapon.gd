@@ -1,7 +1,5 @@
 class_name MeleeWeapon extends Weapon
 
-
-# Called when the node enters the scene tree for the first time.
 func handle_hit(areas):
 	var meball: Ball = get_parent().get_parent()
 	var dmg = 1
