@@ -4,6 +4,7 @@ class_name Ball extends RigidBody2D
 var health = 0
 @export var debugkey :=""
 @export var playernumber:=1
+@export var initial_force := 250
 var scaling=1
 var invinc = false
 
@@ -17,8 +18,7 @@ func start() -> void:
 	freeze = false 
 	var dir=Vector2.ZERO # Replace with function body.
 	dir=Vector2(randf_range(-2,2),randf_range(-2,2))
-	const force=250
-	apply_central_impulse(dir*force)
+	apply_central_impulse(dir*initial_force)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
