@@ -24,7 +24,7 @@ func _on_timer_timeout() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if "playernumber" in body:
 		if body.playernumber!=player:
-			await get_tree().create_timer(0.2).timeout
+			await get_tree().create_timer(0.1).timeout
 			splosion()
 
 func splosion():

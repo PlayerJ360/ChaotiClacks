@@ -35,3 +35,4 @@ position = Vector2(-189, 3)
 playernumber = 2
 
 [editable path="Ball1"]
+[editable path="Ball2"]
