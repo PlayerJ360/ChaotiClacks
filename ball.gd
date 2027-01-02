@@ -27,6 +27,7 @@ func _process(_delta: float) -> void:
 		started = true
 	if Input.is_action_just_pressed(debugkey):
 		hit(100)
+	
 
 func notstart():
 	if started == false:
