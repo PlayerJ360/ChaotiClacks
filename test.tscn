@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://canm83dfo5wms" path="res://Characters/GemApple.tscn" id="1_37kl0"]
 [ext_resource type="PackedScene" uid="uid://0w0wtn3mqoss" path="res://Characters/Sword.tscn" id="2_8uh7m"]
+[ext_resource type="PackedScene" uid="uid://bwoqu7yftfshi" path="res://Characters/Gerome/Gerome.tscn" id="3_6uqi0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fj7yv"]
 
@@ -34,5 +35,15 @@ position = Vector2(0, -1)
 position = Vector2(-189, 3)
 playernumber = 2
 
+[node name="Ball 3" parent="." unique_id=1659272629 instance=ExtResource("3_6uqi0")]
+position = Vector2(-49, 182)
+debugkey = "ui_down"
+playernumber = 3
+
+[node name="Healthbar" parent="Ball 3/Node" parent_id_path=PackedInt32Array(1659272629, 1669533113) index="0" unique_id=361776691]
+offset_top = -160.0
+offset_bottom = -140.0
+
 [editable path="Ball1"]
 [editable path="Ball2"]
+[editable path="Ball 3"]

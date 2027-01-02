@@ -22,7 +22,7 @@ scale_curve = SubResource("CurveTexture_i6g2w")
 
 [node name="gerome_explosion" type="GPUParticles2D" unique_id=941288550]
 emitting = false
-amount = 1000
+amount = 4
 texture = ExtResource("1_i6g2w")
 lifetime = 5.0
 one_shot = true
