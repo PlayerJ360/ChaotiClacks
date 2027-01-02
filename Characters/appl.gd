@@ -17,6 +17,7 @@ func _physics_process(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	if size <0.75:
 		size = size+.25
+		$Area2D/CollisionShape2D.shape.radius += 8
 		$Sprite2D.scale = Vector2(size,size)
 		damage +=2
 
@@ -24,7 +25,7 @@ func _on_timer_timeout() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if "playernumber" in body:
 		if body.playernumber!=player:
-			await get_tree().create_timer(0.1).timeout
+			await get_tree().create_timer(0.05).timeout
 			splosion()
 
 func splosion():

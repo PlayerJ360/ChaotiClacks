@@ -27,13 +27,14 @@ func _process(_delta: float) -> void:
 		started = true
 	if Input.is_action_just_pressed(debugkey):
 		hit(100)
+	
 
 func notstart():
 	if started == false:
 		freeze = true 
 		
 func hit(dmg):
-	if invinc: return
+	#if invinc: return
 	invinc = true
 	health -= dmg
 	print('ball '+str(playernumber)+' took '+str(dmg)+' damage')
