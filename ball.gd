@@ -33,7 +33,7 @@ func notstart():
 		freeze = true 
 		
 func hit(dmg):
-	if invinc: return
+	#if invinc: return
 	invinc = true
 	health -= dmg
 	print('ball '+str(playernumber)+' took '+str(dmg)+' damage')
