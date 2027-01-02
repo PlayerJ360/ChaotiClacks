@@ -4,23 +4,22 @@ class_name Ball extends RigidBody2D
 var health = 0
 @export var debugkey :=""
 @export var playernumber:=1
-var scaling=1
+@export var initial_force := 250
+var scaling = 1
 var invinc = false
 
+var started = false
 func _ready():
 	health = 100
-	notstart()
-var started = false
+	if started == false:
+		freeze = true 
 
-# Called when the node enters the scene tree for the first time.
 func start() -> void:
 	freeze = false 
-	var dir=Vector2.ZERO # Replace with function body.
-	dir=Vector2(randf_range(-2,2),randf_range(-2,2))
-	const force=250
-	apply_central_impulse(dir*force)
+	var dir=Vector2.ZERO
+	dir=Vector2.from_angle(randf_range(-PI, PI)).normalized()
+	apply_central_impulse(dir*initial_force)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if not started and Input.is_action_just_pressed("ui_accept"):
 		start()
@@ -28,16 +27,18 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed(debugkey):
 		hit(100)
 
-func notstart():
-	if started == false:
-		freeze = true 
-		
-func hit(dmg):
-	if invinc: return
+func _physics_process(_delta):
+	# i KNOW this is a shitty solution but it WORKS OKAY
+	if abs(position.x) >= 300.:
+		position.x = sign(position.x) * 299.
+	if abs(position.y) >= 300.:
+		position.y = sign(position.y) * 299.
+
+func hit(damage:int):
 	invinc = true
-	health -= dmg
-	print('ball '+str(playernumber)+' took '+str(dmg)+' damage')
-	healthbar.health=health
+	health -= damage
+	print(str('ball ',playernumber,' took ',damage,' damage'))
+	healthbar.health = health
 	healthbar.value = health
 	die()
 
@@ -45,5 +46,5 @@ func die():
 	if health <= 0:
 		queue_free()
 
-func hitsuccess(plus):
-	scaling+=plus
+func hitsuccess(plus:float):
+	scaling += plus
